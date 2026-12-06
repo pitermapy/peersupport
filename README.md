@@ -1,6 +1,6 @@
 # Peer Support
 
-Mobilna aplikacja webowa dla szkolnego projektu Peer Support. Zbudowana w Next.js (App Router), Tailwind CSS v4 i Lucide React. Wszystkie dane użytkownika są zapisywane w `localStorage` przeglądarki, więc aplikacja działa bez zewnętrznej bazy danych.
+Mobilna aplikacja webowa dla szkolnego projektu Peer Support. Zbudowana w Next.js (App Router), Tailwind CSS v4 i Lucide React. Wszystkie dane użytkownika są zapisywane w `localStorage` przeglądarki, więc aplikacja działa bez bazy danych — nie trzeba instalować PostgreSQL, ustawiać `DATABASE_URL` ani uruchamiać migracji.
 
 ## Funkcje
 
@@ -10,7 +10,7 @@ Mobilna aplikacja webowa dla szkolnego projektu Peer Support. Zbudowana w Next.j
 - **Zwierzak**: towarzysze (kot, lis, sowa, miś) w SVG, szafa i sklep z ubrankami nakładanymi na grafikę.
 - **Grafik**: dyżury Peer Support z filtrowaniem po dniach tygodnia, godzinami, klasą i miejscem.
 - **Motywy**: Spokojna Szałwia (domyślny), Ciepły Piasek, Minimalistyczny Błękit, Głęboki Granat (tryb ciemny).
-- **Panel administratora**: ukryty za ikoną kłódki w nagłówku. Domyślny PIN to `1234` (można go zmienić w ustawieniach). Pozwala edytować motta, ciekawostki, liczniki, harmonogram, pytania i progi quizu, pytania w dzienniku, ceny w sklepie oraz przywrócić ustawienia fabryczne.
+- **Panel administratora**: ukryty za ikoną kłódki w nagłówku. Chroniony kodem PIN — domyślnie `1234`, można go zmienić w sekcji Ustawienia (nowy kod trzeba powtórzyć). Pozwala edytować motta, ciekawostki, liczniki, harmonogram, pytania i progi quizu, pytania w dzienniku, ceny w sklepie oraz przywrócić ustawienia fabryczne.
 
 ## Uruchomienie lokalne
 
@@ -19,7 +19,7 @@ npm install
 npm run dev
 ```
 
-Aplikacja działa pod adresem `http://localhost:3000`.
+Aplikacja działa pod adresem `http://localhost:3000`. Nie są wymagane żadne zmienne środowiskowe ani baza danych.
 
 ## Build
 

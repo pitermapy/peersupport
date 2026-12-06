@@ -555,30 +555,86 @@ export function JournalShopEditor() {
 }
 
 export function SettingsEditor() {
-  const { data, update, notify, resetFactory } = useApp();
-  const [pinDraft, setPinDraft] = useState(data.adminPin);
+  const { update, notify, resetFactory } = useApp();
+  const [pinDraft, setPinDraft] = useState("");
+  const [pinRepeat, setPinRepeat] = useState("");
+  const [pinError, setPinError] = useState<string | null>(null);
   const [confirmReset, setConfirmReset] = useState(false);
 
-  const onPinChange = (value: string) => {
-    const digits = value.replace(/\D/g, "").slice(0, 4);
-    setPinDraft(digits);
-    if (digits.length === 4) {
-      update((prev) => ({ ...prev, adminPin: digits }));
-      notify("Kod PIN został zmieniony");
+  const onlyDigits = (value: string) => value.replace(/\D/g, "").slice(0, 4);
+
+  const savePin = () => {
+    if (!/^\d{4}$/.test(pinDraft)) {
+      setPinError("Kod PIN musi mieć dokładnie 4 cyfry.");
+      return;
     }
+    if (pinDraft !== pinRepeat) {
+      setPinError("Wpisane kody nie są takie same.");
+      return;
+    }
+    update((prev) => ({ ...prev, adminPin: pinDraft }));
+    setPinDraft("");
+    setPinRepeat("");
+    setPinError(null);
+    notify("Kod PIN został zmieniony");
   };
 
   return (
     <div className="grid gap-5 lg:grid-cols-2">
-      <Block title="Kod PIN administratora" description="Domyślny kod to 1234. Zmiana zapisuje się po wpisaniu czterech cyfr.">
-        <Input
-          inputMode="numeric"
-          value={pinDraft}
-          onChange={(e) => onPinChange(e.target.value)}
-          maxLength={4}
-          aria-label="Kod PIN"
-          className="max-w-48 text-center text-xl tracking-[0.5em]"
-        />
+      <Block
+        title="Kod PIN administratora"
+        description="Domyślny kod to 1234. Nowy kod musi mieć cztery cyfry i zostanie zapisany w tej przeglądarce."
+      >
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            savePin();
+          }}
+          className="space-y-3"
+        >
+          <label className="block">
+            <Label>Nowy kod PIN</Label>
+            <Input
+              inputMode="numeric"
+              autoComplete="off"
+              type="password"
+              value={pinDraft}
+              onChange={(e) => {
+                setPinDraft(onlyDigits(e.target.value));
+                setPinError(null);
+              }}
+              maxLength={4}
+              placeholder="••••"
+              aria-label="Nowy kod PIN"
+              className="max-w-48 text-center text-xl tracking-[0.5em]"
+            />
+          </label>
+          <label className="block">
+            <Label>Powtórz nowy kod PIN</Label>
+            <Input
+              inputMode="numeric"
+              autoComplete="off"
+              type="password"
+              value={pinRepeat}
+              onChange={(e) => {
+                setPinRepeat(onlyDigits(e.target.value));
+                setPinError(null);
+              }}
+              maxLength={4}
+              placeholder="••••"
+              aria-label="Powtórz nowy kod PIN"
+              className="max-w-48 text-center text-xl tracking-[0.5em]"
+            />
+          </label>
+          {pinError && (
+            <p role="alert" className="text-sm font-semibold text-danger">
+              {pinError}
+            </p>
+          )}
+          <Button type="submit" variant="soft" disabled={pinDraft.length !== 4 || pinRepeat.length !== 4}>
+            Zmień kod PIN
+          </Button>
+        </form>
       </Block>
 
       <Block

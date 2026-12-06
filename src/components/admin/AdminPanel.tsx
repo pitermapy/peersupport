@@ -53,7 +53,10 @@ function PinGate() {
       <div className="space-y-5">
         <div className="flex items-start gap-3 rounded-2xl bg-primary-soft/60 p-4">
           <ShieldCheck size={20} className="mt-0.5 shrink-0 text-primary" />
-          <p className="text-sm leading-relaxed text-fg/80">Wpisz kod PIN, aby zarządzać treściami aplikacji.</p>
+          <div className="space-y-1 text-sm leading-relaxed text-fg/80">
+            <p>Wpisz kod PIN, aby zarządzać treściami aplikacji.</p>
+            <p className="text-xs text-muted">Domyślny kod to 1234. Możesz go zmienić w panelu, w sekcji Ustawienia.</p>
+          </div>
         </div>
         <form
           onSubmit={(e) => {
